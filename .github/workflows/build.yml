@@ -18,13 +18,13 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install dependencies
+      - name: Install Wii dependencies
         run: |
-          pacman -Sy --noconfirm ppc-mpg123
+          chmod +x scripts/setup-wii-dev-linux.sh scripts/build-wii.sh
+          ./scripts/setup-wii-dev-linux.sh
 
       - name: Build reVC-Wii
         run: |
-          chmod +x scripts/build-wii.sh
           ./scripts/build-wii.sh
 
       - name: Upload Wii build
@@ -32,4 +32,3 @@ jobs:
         with:
           name: reVC-Wii-build
           path: build-wii/src/reVC.dol
-
