@@ -18,13 +18,14 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Wii dependencies
+      - name: Check Wii compiler
         run: |
-          chmod +x scripts/setup-wii-dev-linux.sh scripts/build-wii.sh
-          ./scripts/setup-wii-dev-linux.sh
+          command -v powerpc-eabi-cmake
+          command -v powerpc-eabi-gcc
 
       - name: Build reVC-Wii
         run: |
+          chmod +x scripts/build-wii.sh
           ./scripts/build-wii.sh
 
       - name: Upload Wii build
